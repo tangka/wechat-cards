@@ -45,3 +45,15 @@ echo '<json>' | node ~/Code/scripts/wechat-cards/render.ts green 4x3 /tmp/out
 - **收益**:配评论区图的文章收益最高(流量主实证)。每篇正文外必做一组 `4x3` 评论卡贴评论区,底部带「关注 Codexx」引导。
 
 env:`BRAND_NAME`(默认 Codexx)、`CARD_FOOT`、`X_COLLECT_DIR`、`CHROME`。X 封面另见 `x-cover`(数据驱动,不在此)。
+
+## 专用渲染器(关键场景,不走通用卡)
+
+重设计、要精确还原的场景单独留专用脚本(原模板精调字号,通用卡那套会偏小):
+
+- `poster.ts` —「一周 Codex」周报海报(竖 720×960,黑绿渐变 + 彩字大标题 + 标签卡)。
+  ```bash
+  cat ~/Code/scripts/wechat-cards/samples/poster.json | node ~/Code/scripts/wechat-cards/poster.ts [outDir]
+  ```
+  item: `{ pill, kicker, title:[[{t,c}]], sub, tags[], date, foot }`
+
+通用卡(`render.ts` 风格×尺寸)管简单场景:评论卡 / 更新日志 / 技巧贴图等。
