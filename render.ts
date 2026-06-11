@@ -55,11 +55,12 @@ const COMMENT_THEMES: Record<string, CommentTheme> = {
   indigo: { bg: "radial-gradient(780px 440px at 95% -6%, rgba(99,102,241,.40), transparent 60%), radial-gradient(560px 440px at -8% 108%, rgba(217,70,160,.28), transparent 55%), #0a0a14", kick: "#a5b4fc", title: "#fff", line: "#d6d8ea", accent: "#a5b4fc", foot: "#7b7d9c", preBg: "rgba(255,255,255,.05)", preBorder: "rgba(255,255,255,.12)", code: "#c4b5fd" },
 };
 interface CommentItem { title: string; lines: string[]; code?: string }
-function buildComment(c: CommentItem, variant: string, n: string): Spec {
+function buildComment(c: CommentItem, variant: string, n: string, long: boolean): Spec {
   const t = COMMENT_THEMES[variant] ?? COMMENT_THEMES.green;
   const foot = process.env.CARD_FOOT ?? `关注「${BRAND}」`;
+  // long=一张长图(高度自适应,不限 4:3),要点多放不下 4:3 时用;否则固定 4:3 卡
   const css = `${gridCss}
-    .root{width:1080px;height:810px;padding:60px 84px 52px;position:relative;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;background:${t.bg}}
+    .root{width:1080px;${long ? "min-height:810px" : "height:810px"};padding:60px 84px 52px;position:relative;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;background:${t.bg}}
     .kick{position:relative;z-index:1;color:${t.kick};font-size:25px;font-weight:800;letter-spacing:3px}
     .bd{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center}
     .title{color:${t.title};font-size:56px;font-weight:800;line-height:1.28}
@@ -71,7 +72,7 @@ function buildComment(c: CommentItem, variant: string, n: string): Spec {
   const body = `<div class="root">${GRID}<div class="kick">评论区补充 / ${n}</div>
     <div class="bd"><div class="title">${esc(c.title)}</div>${c.lines.map(l => `<div class="line">${esc(l)}</div>`).join("")}${c.code ? `<pre><code>${esc(c.code)}</code></pre>` : ""}</div>
     <div class="foot">${esc(foot)}</div></div>`;
-  return { html: doc(css, body), width: 1080, height: 810 };
+  return { html: doc(css, body), width: 1080, height: 810, full: long };
 }
 
 // ---------- tips:技巧贴图(竖 720×960) ----------
@@ -132,8 +133,8 @@ function buildChangelog(d: ChangelogItem): Spec {
 
 // ---------- 调度 ----------
 type AnyItem = CommentItem & TipItem & WeeklyItem & ChangelogItem;
-const BUILDERS: Record<string, (it: AnyItem, v: string, n: string) => Spec> = {
-  comment: (it, v, n) => buildComment(it, v, n),
+const BUILDERS: Record<string, (it: AnyItem, v: string, n: string, long: boolean) => Spec> = {
+  comment: (it, v, n, long) => buildComment(it, v, n, long),
   tips: (it, _v, n) => buildTips(it, _v, n),
   weekly: it => buildWeekly(it),
   changelog: it => buildChangelog(it),
@@ -149,6 +150,7 @@ async function main(): Promise<void> {
   const style = process.argv[2] ?? "";
   const variant = process.argv[3] && !process.argv[3].includes("/") ? process.argv[3] : "green";
   const outDir = process.argv.find((a, i) => i >= 3 && a.includes("/")) ?? ".";
+  const long = process.argv.includes("long"); // comment 长图模式:要点多放不下 4:3 时用,其他风格忽略
   const build = BUILDERS[style];
   if (!build) {
     console.error("用法:echo '<json 数组>' | node render.ts <comment|tips|weekly|changelog> [变体] [outDir]");
@@ -169,12 +171,20 @@ async function main(): Promise<void> {
     let i = 1;
     for (const item of items) {
       const n = String(i).padStart(2, "0");
-      const spec = build(item, variant, n);
+      const spec = build(item, variant, n, long);
       await page.setViewport({ width: spec.width, height: spec.height, deviceScaleFactor: 2 });
       await page.setContent(spec.html, { waitUntil: "domcontentloaded" });
       await new Promise<void>(r => setTimeout(r, 150));
       const out = path.join(outDir, `${style}-${n}.png`);
       if (spec.full) {
+        // Chrome 截图物理高度上限约 16384px:超了会从头重复内容。按内容高动态降 scale,保 逻辑高×scale<上限
+        const h = await page.evaluate(() => (document.querySelector(".root") as HTMLElement).scrollHeight);
+        const scale = h * 2 <= 16000 ? 2 : h <= 16000 ? 1 : 16000 / h;
+        if (scale !== 2) {
+          await page.setViewport({ width: spec.width, height: spec.height, deviceScaleFactor: scale });
+          await page.setContent(spec.html, { waitUntil: "domcontentloaded" });
+          await new Promise<void>(r => setTimeout(r, 150));
+        }
         await page.screenshot({ path: out, fullPage: true });
       } else {
         const el = await page.$(".root");

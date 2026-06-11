@@ -35,7 +35,7 @@ cat ~/Code/scripts/wechat-cards/samples/comment.json   | node ~/Code/scripts/wec
 
 ## 各风格 item schema(stdin JSON 是 item 数组)
 
-- **comment**:`{ title, lines: [], code? }`
+- **comment**:`{ title, lines: [], code? }` — 默认 4:3 卡;命令末尾加 `long` 出**长图**(要点多放不下 4:3 时高度自适应,如 `render.ts comment green long`,含截图上限降级)
 - **tips**:`{ kind: "cover"|"tip", title?: [[{t,c}]], sub?, head?, lines?: [], badge? }` — `c` = `w`白/`g`绿/`r`红;`sub` 里 `**x**` 加粗
 - **weekly**:`{ pill, kicker, title: [[{t,c}]], sub, tags: [], date, foot }` — `sub` 里 `**x**` 加粗
 - **changelog**:`{ date, title, version, section, items: [] }` — `items` 文本里用反引号 `` `x` `` 渲成灰底代码框
