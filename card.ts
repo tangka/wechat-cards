@@ -52,7 +52,7 @@ export function buildCard(c: Card, t: Theme, size: Size): Spec {
     .pill{background:${t.pillBg};color:${t.pillText};font-size:24px;font-weight:700;padding:10px 24px;border-radius:999px}
     .kicker{color:${t.kicker};font-size:25px;font-weight:700;letter-spacing:2px;margin-bottom:18px}
     .title{color:${t.title};font-size:${t.titleSize}px;font-weight:700;line-height:1.12;letter-spacing:-1px}
-    .title.big .tl{font-size:84px;font-weight:800;line-height:1.08;letter-spacing:1px}
+    .title.big .tl{font-size:128px;font-weight:800;line-height:1.07;letter-spacing:1px}
     .version{color:${t.ver};font-size:46px;font-weight:600;margin-top:6px;letter-spacing:-.5px}
     .sec{color:${t.title};font-size:35px;font-weight:700;margin-top:40px}
     .sub{color:${t.sub};font-size:31px;line-height:1.6;margin-top:26px}.sub b{color:${t.title};font-weight:700}
