@@ -1,0 +1,39 @@
+// 风格(皮肤):配色 + 排版语言。white 是苹果 release-notes 风(• 圆点 / 无关注栏 / 大标题),
+// green/light/indigo 是卡片风(› 箭头 / 有关注栏)。新增皮肤照抄一份改值即可。
+export interface Theme {
+  bg: string; grid: boolean; // 背景 + 是否铺网格
+  kicker: string; title: string; w: string; sub: string; line: string; accent: string; ver: string;
+  code: string; codeBg: string; codeBorder: string;
+  tagBg: string; tagBorder: string; tagText: string;
+  foot: string; footBorder: string;
+  bullet: string; showFoot: boolean; titleSize: number; lineSize: number; // 排版语言
+}
+
+const G_BG = "radial-gradient(760px 460px at 95% -4%, rgba(40,170,115,.40), transparent 60%),radial-gradient(560px 480px at -8% 106%, rgba(120,92,224,.30), transparent 55%),#070b09";
+
+export const THEMES: Record<string, Theme> = {
+  green: {
+    bg: G_BG, grid: true, kicker: "#36d399", title: "#fff", w: "#fff", sub: "#aeb4b2", line: "#c9d1d9",
+    accent: "#36d399", ver: "#7e8a85", code: "#7ee7b4", codeBg: "rgba(255,255,255,.05)", codeBorder: "rgba(255,255,255,.12)",
+    tagBg: "rgba(255,255,255,.06)", tagBorder: "rgba(255,255,255,.10)", tagText: "#e6edf3", foot: "#5f6b66", footBorder: "rgba(255,255,255,.08)",
+    bullet: "›", showFoot: true, titleSize: 60, lineSize: 34,
+  },
+  light: {
+    bg: "radial-gradient(820px 460px at 100% -6%, rgba(20,140,90,.12), transparent 60%), #f6f4ee", grid: false, kicker: "#1f9d63", title: "#16110c", w: "#16110c", sub: "#5c5750", line: "#2c2823",
+    accent: "#1f9d63", ver: "#9a9488", code: "#0f7a45", codeBg: "rgba(0,0,0,.05)", codeBorder: "rgba(0,0,0,.12)",
+    tagBg: "rgba(0,0,0,.04)", tagBorder: "rgba(0,0,0,.10)", tagText: "#2c2823", foot: "#9a9488", footBorder: "rgba(0,0,0,.10)",
+    bullet: "›", showFoot: true, titleSize: 60, lineSize: 34,
+  },
+  indigo: {
+    bg: "radial-gradient(780px 460px at 95% -4%, rgba(99,102,241,.42), transparent 60%),radial-gradient(560px 480px at -8% 106%, rgba(217,70,160,.30), transparent 55%),#0a0a14", grid: true, kicker: "#a5b4fc", title: "#fff", w: "#fff", sub: "#b9bce0", line: "#d6d8ea",
+    accent: "#a5b4fc", ver: "#7b7d9c", code: "#c4b5fd", codeBg: "rgba(255,255,255,.05)", codeBorder: "rgba(255,255,255,.12)",
+    tagBg: "rgba(255,255,255,.06)", tagBorder: "rgba(255,255,255,.12)", tagText: "#e7e8f5", foot: "#7b7d9c", footBorder: "rgba(255,255,255,.08)",
+    bullet: "›", showFoot: true, titleSize: 60, lineSize: 34,
+  },
+  white: {
+    bg: "#ffffff", grid: false, kicker: "#8e8e93", title: "#1d1d1f", w: "#1d1d1f", sub: "#4b4b50", line: "#1d1d1f",
+    accent: "#c7c7cc", ver: "#8e8e93", code: "#1d1d1f", codeBg: "#ececec", codeBorder: "#ececec",
+    tagBg: "#f2f2f4", tagBorder: "#e2e2e6", tagText: "#1d1d1f", foot: "#8e8e93", footBorder: "#ececec",
+    bullet: "•", showFoot: false, titleSize: 70, lineSize: 33, // release notes:圆点 / 无关注栏 / 大标题
+  },
+};

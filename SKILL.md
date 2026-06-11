@@ -7,7 +7,8 @@ description: 公众号贴图渲染器——风格(green/light/indigo/white)× �
 
 ## 风格 × 尺寸
 
-- 风格(皮肤):`green`(黑绿渐变)· `light`(浅)· `indigo`(靛)· `white`(白底 release-notes)
+- 风格(皮肤):`green`(黑绿渐变)· `light`(浅)· `indigo`(靛)· `white`(白底 release-notes:`•` 圆点 / 无关注栏 / 大标题)
+- 排版语言随皮肤变(bullet `•`/`›`、是否关注栏、标题字号),见 `themes.ts`
 - 尺寸(画布):`4x3`(评论区横 1080×810)· `3x4`(正文竖 1080×1440)· `1x1`(方 1080×1080)· `long`(长图自适应)
 
 ```bash
@@ -23,8 +24,8 @@ echo '<json>' | node ~/Code/scripts/wechat-cards/render.ts green 4x3 /tmp/out
 - `style` 风格、`size` 尺寸 —— 每条自带;不写则用命令行/默认
 - `kicker` 顶部小标题(栏目头)
 - `title` 标题:字符串,或**彩字多行** `[[{t,c}]]`(c=`w`/`g`绿/`r`红;白/浅底下 w 自动转深色)
-- `version` 版本号(更新日志,标题下灰字);`sub` 副文案(`**x**` 加粗)
-- `lines[]` 要点列表(› bullet;文本内反引号 `code` 渲成代码片段);`code` 整段代码框
+- `version` 版本号(标题下灰字);`section` 分节小标题(如「新功能」);`sub` 副文案(`**x**` 加粗)
+- `lines[]` 要点列表(bullet 随皮肤;文本内反引号 `code` 渲成代码片段);`code` 整段代码框
 - `tags[]` 标签网格(2 列);`foot` 底部右侧
 
 ## 常见场景 → 组合(samples/ 已写好 style/size,直接 `cat ... | render.ts`)
