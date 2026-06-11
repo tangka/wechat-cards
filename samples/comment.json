@@ -1,0 +1,7 @@
+[
+  {
+    "title": "Codex 老让你验手机号?",
+    "lines": ["多半是登录环境被风控了,不是账号有问题", "开 MFA + 用固定网络,能少验大半"],
+    "code": "codex features enable goals"
+  }
+]
