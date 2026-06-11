@@ -1,9 +1,6 @@
 [
-  {
-    "kicker": "2026 · CODEX PROFILE",
+  { "style": "green", "size": "3x4", "kicker": "2026 · CODEX PROFILE",
     "title": [[{ "t": "Codex 出了", "c": "w" }], [{ "t": "活动主页", "c": "g" }]],
     "sub": "**streak、累计 token、常用插件** 一目了然,分享卡还能配 **主题和宠物**。",
-    "tags": ["📊 活动图表", "🔥 连续天数", "🎴 可分享卡", "🐾 主题 + 宠物"],
-    "foot": "# 新功能 · Profile"
-  }
+    "tags": ["📊 活动图表", "🔥 连续天数", "🎴 可分享卡", "🐾 主题 + 宠物"], "foot": "# 新功能 · Profile" }
 ]

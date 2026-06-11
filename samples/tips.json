@@ -1,7 +1,4 @@
 [
-  {
-    "kicker": "CODEX · TIPS",
-    "title": "开启 MFA,少验手机号",
-    "lines": ["账户安全设置启用多因素验证(MFA),绑定 Authenticator", "登录改用 App 一次性码,明显减少短信验证,也更安全"]
-  }
+  { "style": "green", "size": "3x4", "kicker": "CODEX · TIPS", "title": "开启 MFA,少验手机号",
+    "lines": ["账户安全设置启用多因素验证(MFA),绑定 Authenticator", "登录改用 App 一次性码,明显减少短信验证,也更安全"] }
 ]

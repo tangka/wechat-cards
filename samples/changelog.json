@@ -1,13 +1,5 @@
 [
-  {
-    "kicker": "2026-06-09 · ChatGPT for iOS",
-    "title": "ChatGPT for iOS",
-    "version": "1.2026.153",
-    "lines": [
-      "新增支持:选择分支、创建工作树,并为新线程运行环境配置脚本。",
-      "新增 Codex 个人资料页,带用量统计与 token 活动图表。",
-      "新增 `/goal` 支持,可在 Codex Mobile 上创建与管理目标。",
-      "新增查看变更文件时的内联审阅评论。"
-    ]
-  }
+  { "style": "white", "size": "long", "kicker": "2026-06-09 · ChatGPT for iOS",
+    "title": "ChatGPT for iOS", "version": "1.2026.153",
+    "lines": ["新增支持:选择分支、创建工作树,并为新线程运行环境配置脚本。", "新增 Codex 个人资料页,带用量统计与 token 活动图表。", "新增 `/goal` 支持,可在 Codex Mobile 上创建与管理目标。"] }
 ]

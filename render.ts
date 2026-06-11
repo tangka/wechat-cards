@@ -63,6 +63,7 @@ const SIZES: Record<string, Size> = {
 
 interface Seg { t: string; c?: string }
 interface Card {
+  style?: string; size?: string; // 每条可自带风格/尺寸;缺省时用命令行参数,再缺省 green/4x3
   kicker?: string; title?: string | Seg[][]; version?: string; sub?: string;
   lines?: string[]; code?: string; tags?: string[]; foot?: string;
 }
@@ -123,15 +124,12 @@ async function readStdin(): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const styleArg = process.argv[2] ?? "";
-  const sizeArg = process.argv[3] ?? "";
-  const outDir = process.argv.find((a, i) => i >= 4 && a.includes("/")) ?? process.argv[4] ?? ".";
-  const t = THEMES[styleArg];
-  const size = SIZES[sizeArg];
-  if (!t || !size) {
-    console.error("用法:echo '<json 数组>' | node render.ts <green|light|indigo|white> <4x3|3x4|1x1|long> [outDir]");
-    process.exit(1);
-  }
+  // 风格/尺寸:命令行参数是「默认值」,JSON 每条的 style/size 优先;都缺省则 green/4x3。
+  // 参数位置无关:认得出的就是风格/尺寸,带 / 的是 outDir。
+  const args = process.argv.slice(2);
+  const argStyle = args.find(a => THEMES[a]);
+  const argSize = args.find(a => SIZES[a]);
+  const outDir = args.find(a => a.includes("/")) ?? ".";
   const raw = await readStdin();
   if (!raw.trim()) {
     console.error("缺少 stdin JSON(item 数组)。字段见文件头注释 / samples。");
@@ -147,11 +145,15 @@ async function main(): Promise<void> {
     let i = 1;
     for (const item of items) {
       const n = String(i).padStart(2, "0");
+      const styleKey = item.style ?? argStyle ?? "green";
+      const sizeKey = item.size ?? argSize ?? "4x3";
+      const t = THEMES[styleKey] ?? THEMES.green;
+      const size = SIZES[sizeKey] ?? SIZES["4x3"];
       const spec = buildCard(item, t, size);
       await page.setViewport({ width: spec.width, height: spec.height, deviceScaleFactor: 2 });
       await page.setContent(spec.html, { waitUntil: "domcontentloaded" });
       await new Promise<void>(r => setTimeout(r, 150));
-      const out = path.join(outDir, `${styleArg}-${sizeArg}-${n}.png`);
+      const out = path.join(outDir, `${styleKey}-${sizeKey}-${n}.png`);
       if (spec.full) {
         // Chrome 截图物理高度上限约 16384px:超了会从头重复。按内容高动态降 scale
         const h = await page.evaluate(() => (document.querySelector(".root") as HTMLElement).scrollHeight);
@@ -173,7 +175,7 @@ async function main(): Promise<void> {
   } finally {
     await browser.close();
   }
-  console.log(`输出:${path.resolve(outDir)}(${styleArg} × ${sizeArg})`);
+  console.log(`输出:${path.resolve(outDir)}`);
 }
 
 main().catch((e: unknown) => {
