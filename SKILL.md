@@ -22,11 +22,12 @@ echo '<json>' | node ~/Code/scripts/wechat-cards/render.ts green 4x3 /tmp/out
 ## 内容字段(stdin JSON 是 item 数组,字段都可选、按需出现)
 
 - `style` 风格、`size` 尺寸 —— 每条自带;不写则用命令行/默认
+- `brand` `{main, sub?}` 顶部栏目头(logo + 主名/副名,如 一周 Codex / CODEX·WEEKLY);`pill` 右上胶囊标签 —— 周报海报用
 - `kicker` 顶部小标题(栏目头)
 - `title` 标题:字符串,或**彩字多行** `[[{t,c}]]`(c=`w`/`g`绿/`r`红;白/浅底下 w 自动转深色)
 - `version` 版本号(标题下灰字);`section` 分节小标题(如「新功能」);`sub` 副文案(`**x**` 加粗)
 - `lines[]` 要点列表(bullet 随皮肤;文本内反引号 `code` 渲成代码片段);`code` 整段代码框
-- `tags[]` 标签网格(2 列);`foot` 底部右侧
+- `tags[]` 标签网格(2 列);`footL` 关注栏左侧(默认「关注 Codexx」,可整句自定义/日期);`foot` 关注栏右侧
 
 ## 常见场景 → 组合(samples/ 已写好 style/size,直接 `cat ... | render.ts`)
 

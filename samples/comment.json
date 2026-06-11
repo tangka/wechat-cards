@@ -1,9 +1,9 @@
 [
   {
-    "style": "green", "size": "4x3",
-    "kicker": "评论区补充 / 01",
-    "title": "Codex 老让你验手机号?",
-    "lines": ["多半是登录环境被风控了,不是账号有问题", "开 MFA + 用固定网络,能少验大半"],
-    "code": "codex features enable goals"
+    "style": "light", "size": "4x3",
+    "kicker": "OPENAI 计划 · 评论区补充 / 03",
+    "title": "为什么现在发这个",
+    "lines": ["类比 1920s 农村电气化:技术要够'有韧性'才能普惠", "反垄断:不让少数机构掌握大部分能力与收益", "让公司 / 社区 / 国家都能各自构建并受益"],
+    "footL": "关注「Codexx」· Codex / OpenAI 每日跟进"
   }
 ]

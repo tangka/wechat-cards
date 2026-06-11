@@ -36,7 +36,7 @@ async function main(): Promise<void> {
   const args = process.argv.slice(2);
   const argStyle = args.find(a => THEMES[a]); // 命令行里认得出的风格 = 默认风格
   const argSize = args.find(a => SIZES[a]); // 认得出的尺寸 = 默认尺寸
-  const outDir = args.find(a => a.includes("/")) ?? ".";
+  const outDir = args.find(a => !THEMES[a] && !SIZES[a]) ?? "."; // 第一个非风格非尺寸参数 = 输出目录(相对名如 pics 也认)
 
   const raw = await readStdin();
   if (!raw.trim()) {
