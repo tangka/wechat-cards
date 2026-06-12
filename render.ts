@@ -71,7 +71,10 @@ async function main(): Promise<void> {
           await page.setContent(spec.html, { waitUntil: "domcontentloaded" });
           await new Promise<void>(r => setTimeout(r, 150));
         }
-        await page.screenshot({ path: out, fullPage: true });
+        // 截 .root 元素(height 随内容自适应)而非 fullPage——后者会按视口高补白,内容不足时留白
+        const elFull = await page.$(".root");
+        if (!elFull) continue;
+        await elFull.screenshot({ path: out });
       } else {
         const el = await page.$(".root");
         if (!el) continue;

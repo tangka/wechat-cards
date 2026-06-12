@@ -30,7 +30,8 @@ export interface Spec { html: string; width: number; height: number; full?: bool
 
 export function buildCard(c: Card, t: Theme, size: Size): Spec {
   const footL = process.env.CARD_FOOT ?? `关注「${BRAND}」`;
-  const dim = size.full ? `width:${size.w}px;min-height:${size.h}px` : `width:${size.w}px;height:${size.h}px`;
+  // full(long):高度随内容自适应(不设 min-height),flex 容器自然塌缩,foot 紧跟内容、无下方留白
+  const dim = size.full ? `width:${size.w}px` : `width:${size.w}px;height:${size.h}px`;
   const titleBlock = !c.title
     ? ""
     : Array.isArray(c.title)
