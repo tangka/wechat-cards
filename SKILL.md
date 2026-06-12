@@ -56,4 +56,10 @@ env:`BRAND_NAME`(默认 Codexx)、`CARD_FOOT`、`X_COLLECT_DIR`、`CHROME`。X �
   ```
   item: `{ pill, kicker, title:[[{t,c}]], sub, tags[], date, foot }`
 
+- `article.ts` —「正文贴图卡」(竖 720×960,green/light/indigo):封面 + 正文**按实际渲染高度自动分页**多张。长网页/长文走纯段落排版(通用卡的 bullet 列表不适合长正文)。`web-collect` 抓网页后即委托它出卡。
+  ```bash
+  cat <article.json> | node ~/Code/scripts/wechat-cards/article.ts [green|light|indigo] [outDir]
+  ```
+  json: `{ title, paras:string[], brand?, date?, theme?, hook? }`(单对象或数组);产物 `<outDir>/cards/NN.png`(01 封面 + 02..N 正文)。
+
 通用卡(`render.ts` 风格×尺寸)管简单场景:评论卡 / 更新日志 / 技巧贴图等。
