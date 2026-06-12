@@ -65,7 +65,7 @@ export function buildCard(c: Card, t: Theme, size: Size): Spec {
     pre code{font-family:"SF Mono",Menlo,monospace;font-size:36px;color:${t.code}}
     .tags{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .tag{background:${t.tagBg};border:1px solid ${t.tagBorder};border-radius:16px;padding:20px 22px;color:${t.tagText};font-size:27px;font-weight:600}
-    .spacer{flex:1}
+    .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
     .foot{display:flex;justify-content:space-between;align-items:center;color:${t.foot};font-size:24px;border-top:1px solid ${t.footBorder};padding-top:22px;margin-top:30px}
     .foot .r{color:${t.accent};font-weight:700}`;
 
@@ -73,8 +73,9 @@ export function buildCard(c: Card, t: Theme, size: Size): Spec {
     ? `<div class="top">${c.brand ? `<div class="brand">${logoSvg(t.title)}<div class="bt"><span class="b1">${esc(c.brand.main)}</span>${c.brand.sub ? `<span class="b2">${esc(c.brand.sub)}</span>` : ""}</div></div>` : "<span></span>"}${c.pill ? `<div class="pill">${esc(c.pill)}</div>` : ""}</div>`
     : "";
 
-  const blocks = [
-    topRow,
+  // 主内容(kicker/标题/副文/要点…)包进 .mid 垂直居中:固定比例卡(3x4/1x1)上下对称、不再头重脚轻;
+  // long 自适应高度时 .mid 无多余空间,自然贴合内容。topRow 顶、foot 底。
+  const mid = [
     c.kicker ? `<div class="kicker">${esc(c.kicker)}</div>` : "",
     titleBlock,
     c.version ? `<div class="version">${esc(c.version)}</div>` : "",
@@ -83,7 +84,13 @@ export function buildCard(c: Card, t: Theme, size: Size): Spec {
     c.lines?.length ? `<div class="lines">${c.lines.map(l => `<div class="line">${codeify(l)}</div>`).join("")}</div>` : "",
     c.code ? `<pre><code>${esc(c.code)}</code></pre>` : "",
     c.tags?.length ? `<div class="tags">${c.tags.map(x => `<div class="tag">${esc(x)}</div>`).join("")}</div>` : "",
-    `<div class="spacer"></div>`,
+  ]
+    .filter(Boolean)
+    .join("\n        ");
+
+  const blocks = [
+    topRow,
+    `<div class="mid">${mid}</div>`,
     t.showFoot ? `<div class="foot"><span>${esc(c.footL ?? footL)}</span>${c.foot ? `<span class="r">${esc(c.foot)}</span>` : ""}</div>` : "",
   ].filter(Boolean).join("\n      ");
 
