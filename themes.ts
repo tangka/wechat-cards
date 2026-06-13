@@ -2,6 +2,7 @@
 // green/light/indigo 是卡片风(› 箭头 / 有关注栏 / 淡网格)。新增皮肤照抄一份改值即可。
 export interface Theme {
   bg: string; grid: boolean; gridColor: string; // 背景 + 是否铺网格 + 网格线色(深底用白、浅底用黑)
+  frame?: string; // 可选:米白外边框色(纯色底风用,如 orange);不设则无边框
   kicker: string; title: string; w: string; sub: string; line: string; accent: string; ver: string;
   code: string; codeBg: string; codeBorder: string;
   tagBg: string; tagBorder: string; tagText: string;
@@ -36,5 +37,19 @@ export const THEMES: Record<string, Theme> = {
     accent: "#c7c7cc", ver: "#8e8e93", code: "#1d1d1f", codeBg: "#ececec", codeBorder: "#ececec",
     tagBg: "#f2f2f4", tagBorder: "#e2e2e6", tagText: "#1d1d1f", foot: "#8e8e93", footBorder: "#ececec", pillBg: "#1d1d1f", pillText: "#ffffff",
     bullet: "•", showFoot: false, titleSize: 70, lineSize: 33, // release notes:圆点 / 无关注栏 / 大标题
+  },
+  // Claude / Anthropic 官网风:浅米白底(#f0eee6)+ 赤陶橙(#d97757)+ 近黑字,温暖克制。给 ClaudeDevs 号用
+  claude: {
+    bg: "radial-gradient(820px 480px at 100% -6%, rgba(217,119,87,.16), transparent 62%), #f0eee6", grid: true, gridColor: "rgba(0,0,0,.04)", kicker: "#c2410c", title: "#1f1e1d", w: "#1f1e1d", sub: "#6b6058", line: "#2c2823",
+    accent: "#d97757", ver: "#9a9488", code: "#b5481f", codeBg: "rgba(0,0,0,.05)", codeBorder: "rgba(0,0,0,.12)",
+    tagBg: "rgba(0,0,0,.04)", tagBorder: "rgba(0,0,0,.10)", tagText: "#2c2823", foot: "#9a9488", footBorder: "rgba(0,0,0,.10)", pillBg: "#d97757", pillText: "#ffffff",
+    bullet: "›", showFoot: true, titleSize: 60, lineSize: 34,
+  },
+  // Claude 纯橙:整块赤陶橙底 + 米白外边框 + 近黑字(杂志风,呼应 Anthropic 手册类封面)
+  orange: {
+    bg: "#c06a4b", grid: false, gridColor: "transparent", frame: "#f0eee6", kicker: "#3a241a", title: "#1f1410", w: "#1f1410", sub: "#3a241a", line: "#2a1a12",
+    accent: "#1f1410", ver: "#7a4a36", code: "#1f1410", codeBg: "rgba(255,255,255,.16)", codeBorder: "rgba(0,0,0,.22)",
+    tagBg: "rgba(255,255,255,.14)", tagBorder: "rgba(0,0,0,.30)", tagText: "#1f1410", foot: "#5a3424", footBorder: "rgba(0,0,0,.20)", pillBg: "#1f1410", pillText: "#f0eee6",
+    bullet: "›", showFoot: true, titleSize: 64, lineSize: 34,
   },
 };

@@ -42,7 +42,7 @@ export function buildCard(c: Card, t: Theme, size: Size): Spec {
     *{margin:0;padding:0;box-sizing:border-box}
     body{background:#000}
     .root{${dim};padding:60px 72px 52px;position:relative;overflow:hidden;display:flex;flex-direction:column;
-      font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;background:${t.bg};color:${t.line}}
+      font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;background:${t.bg};color:${t.line}${t.frame ? `;box-shadow:inset 0 0 0 18px ${t.frame}` : ""}}
     .grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(${t.gridColor} 1px,transparent 1px),linear-gradient(90deg,${t.gridColor} 1px,transparent 1px);background-size:46px 46px}
     .z{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
     .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
