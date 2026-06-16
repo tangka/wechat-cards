@@ -62,4 +62,10 @@ env:`BRAND_NAME`(默认 Codexx)、`CARD_FOOT`、`X_COLLECT_DIR`、`CHROME`。X �
   ```
   json: `{ title, paras:string[], brand?, date?, theme?, hook? }`(单对象或数组);产物 `<outDir>/cards/NN.png`(01 封面 + 02..N 正文)。
 
+- `codex-cover.ts` —「Codex 官网风图文头条封面」(横 2.35:1,1080×460 @2x):纯白底 + 右上紫蓝粉柔光晕 + 近黑无衬线大标题 + 大写灰 kicker + 等宽 chip + 黑色胶囊。模仿 developers.openai.com/codex,**Codexx 文章封面专用**(通用卡的深绿/暖色出不来这种极简白调)。
+  ```bash
+  echo '<json>' | BRAND_NAME=Codexx node ~/Code/scripts/wechat-cards/codex-cover.ts [outDir]
+  ```
+  item: `{ kicker, title:string|string[](多行), sub?, pill?, brand?, foot? }`(sub 里 `**x**` 黑加粗、`` `x` `` 等宽 chip);单对象或数组,产物 `<outDir>/codex-cover-NN.png`。
+
 通用卡(`render.ts` 风格×尺寸)管简单场景:评论卡 / 更新日志 / 技巧贴图等。
