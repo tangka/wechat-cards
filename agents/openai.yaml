@@ -1,0 +1,7 @@
+interface:
+  display_name: "WeChat Cards"
+  short_description: "Render WeChat 公众号 image cards (comment cards, weekly poster, article stickers, cover)"
+  default_prompt: "/wechat-cards 给这篇文章配一组评论区卡"
+
+policy:
+  allow_implicit_invocation: true
