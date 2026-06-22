@@ -1,0 +1,10 @@
+{
+  "name": "wechat-cards",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "微信公众号贴图卡渲染(风格×尺寸×内容);.ts 直接用 node 运行,puppeteer-core 借 x-collect。",
+  "devDependencies": {
+    "@types/node": "^25.9.3"
+  }
+}
